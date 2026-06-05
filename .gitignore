@@ -1,0 +1,72 @@
+# Python 标准忽略
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# 虚拟环境
+.venv/
+venv/
+env/
+.env/
+
+# 发行版 / 打包
+dist/
+build/
+*.egg-info/
+*.egg
+MANIFEST
+
+# 单元测试 / 覆盖率报告
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# IDE / 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Windows 系统文件
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── 项目特定忽略 ─────────────────────────────────────────────────────────────
+
+# 二进制输出文件（包含敏感密钥，不应提交）
+*.bin
+
+# SQLite 数据库文件（包含用户隐私数据）
+*.db
+*.sqlite
+*.sqlite3
+
+# 临时 DLL 文件（运行时生成的注入载荷副本）
+crdec_py_*.dll
+
+# JSON 结果文件（包含解密后的 Cookie 明文）
+*_cookies.json
+threatbook_cookies.json
+abe_cookies.json
+decrypted_cookies.json
+standalone_cookies.json
+
+# 日志文件（DLL 写入的调试输出）
+payload_log.txt
+*.log
+
+# payload DLL（预编译的注入载荷，不随源码分发）
+payload_dll.dll
+bin/
+
+# 密钥文件（绝对不能提交）
+abe_master_key*.bin
+master_key*.bin
