@@ -8,7 +8,8 @@ run.py — Chrome ABE 解密器入口脚本（分离版）
 
 使用方式：
     python run.py
-    python run.py --domain google           # 过滤域名（默认 threatbook）
+    python run.py --domain google           # 过滤 google 域名
+    python run.py                           # 不传 --domain 则导出全部 cookie
     python run.py --payload /path/to/dll    # 指定 DLL 路径
     python run.py --out /tmp/cookies.json   # 指定输出路径
 
@@ -64,8 +65,8 @@ DEFAULT_USER_DATA = os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data"
 # Local State 文件（包含 app_bound_encrypted_key）
 DEFAULT_LOCAL_STATE = os.path.join(DEFAULT_USER_DATA, "Local State")
 
-# 默认域名过滤（空字符串=不过滤）
-DEFAULT_DOMAIN = "threatbook"
+# 默认域名过滤（空字符串=不过滤，导出全部 cookie）
+DEFAULT_DOMAIN = ""
 
 # 默认 JSON 输出路径
 DEFAULT_OUT_JSON = os.path.join(tempfile.gettempdir(), "abe_cookies.json")
@@ -94,7 +95,7 @@ def parse_args():
     )
     parser.add_argument(
         "--domain", default=DEFAULT_DOMAIN,
-        help=f"域名过滤关键词，空字符串=全部（默认: {DEFAULT_DOMAIN}）"
+        help="域名过滤关键词（LIKE 匹配），不传或传空字符串则导出全部 cookie"
     )
     parser.add_argument(
         "--out", default=DEFAULT_OUT_JSON,

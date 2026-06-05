@@ -441,7 +441,7 @@ def save_master_key(master_key: bytes, output_path: str = "") -> str:
 # ══════════════════════════════════════════════════════════════════════════════
 
 def decrypt_and_save(master_key: bytes, cookies_data: bytes,
-                     domain_filter: str = "threatbook",
+                     domain_filter: str = "",
                      out_json: str = "") -> list:
     """
     整合所有解密步骤：保存数据库 → 解密 Cookie → 输出 JSON。
